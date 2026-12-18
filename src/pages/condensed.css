@@ -183,8 +183,9 @@ article + article, .credentials { margin-top: 1.55rem; }
 .row { align-items: baseline; }
 article p { max-width: 40rem; }
 .date, .previous, .credentials span, footer { font-size: .84rem; color: var(--muted); }
-.role { color: var(--ink); margin: .12rem 0 .48rem; }
-.previous { margin-top: .65rem; }
+.role { color: var(--ink); margin: .12rem 0 0; }
+.role + p { margin-top: .48rem; }
+.role + .previous { margin-top: .28rem; }
 .credentials h3 { margin-bottom: .5rem; }
 .credentials p { display: flex; align-items: baseline; gap: .05rem .8rem; flex-wrap: wrap; }
 .credentials p + p { margin-top: .32rem; }

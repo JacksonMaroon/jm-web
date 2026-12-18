@@ -105,7 +105,6 @@ function Experience() {
           <span className="date"><time dateTime="2026-07">Jul 2026</time> to present</span>
         </div>
         <p className="role">Business Analyst</p>
-        <p>On commercial due diligence, I built a customer retention model reviewers could trace back to the source data. I also compared buying priorities across customer interviews, keeping the ratings customers gave us separate from the ones we inferred.</p>
         <p className="previous">Summer Business Analyst · Jun to Aug 2025</p>
       </article>
       <article>
@@ -114,7 +113,6 @@ function Experience() {
           <span className="date">May to Jul 2024</span>
         </div>
         <p className="role">NIH Summer Intern</p>
-        <p>I analyzed clinical treatment data in Python and presented the results at a National Institute on Drug Abuse conference.</p>
       </article>
     </section>
   );

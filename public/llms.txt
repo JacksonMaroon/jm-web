@@ -10,8 +10,8 @@
 
 ## Experience
 
-- Kearney, Business Analyst, New York (Jul 2026 to present). Built a traceable customer retention model on commercial due diligence and compared buying priorities across customer interviews while keeping reported ratings separate from inferred ones. Previously Summer Business Analyst (Jun to Aug 2025).
-- University of Pennsylvania, NIH Summer Intern (May to Jul 2024). Analyzed clinical treatment data in Python and presented results at a National Institute on Drug Abuse conference.
+- Kearney, Business Analyst, New York (Jul 2026 to present). Previously Summer Business Analyst (Jun to Aug 2025).
+- University of Pennsylvania, NIH Summer Intern (May to Jul 2024).
 
 ## Education and certifications
 
