@@ -20,8 +20,6 @@ export const projects = [
     id: "phone",
     title: "Call Agent",
     summary: "On my own time, I built an AI agent that makes phone calls while I follow along. If I change my mind mid-call, I can send new instructions, or take the call myself and hand it back.",
-    notes: [
-      "It runs on LiveKit Agents and reaches the phone network through Twilio. The controls are exposed over MCP, so the same assistant that sets up a call can watch and steer it. Voice and speech-to-text providers can be swapped per call.",
-    ],
+    notes: [],
   },
 ] as const;

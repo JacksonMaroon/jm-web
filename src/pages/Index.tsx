@@ -72,24 +72,36 @@ function Projects() {
     <section id="projects" aria-labelledby="projects-title">
       <h2 id="projects-title">Selected projects</h2>
       <div className="projects">
-        {projects.map((project) => (
-          <details id={project.id} key={project.id}>
-            <summary>
-              <ProjectDrawing name={project.id} />
-              <h3>{project.title}</h3>
-              <span className="summary">{project.summary}</span>
-              <span className="plus" aria-hidden="true" />
-            </summary>
-            <div className="notes">
-              {project.notes.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-              {"source" in project && (
-                <a href={project.source} aria-label={"View on GitHub, " + project.title}>
-                  View on GitHub <Arrow />
-                </a>
-              )}
-            </div>
-          </details>
-        ))}
+        {projects.map((project) => {
+          const hasDetails = project.notes.length > 0 || "source" in project;
+          if (!hasDetails) {
+            return (
+              <div className="project-static" id={project.id} key={project.id}>
+                <ProjectDrawing name={project.id} />
+                <h3>{project.title}</h3>
+                <span className="summary">{project.summary}</span>
+              </div>
+            );
+          }
+          return (
+            <details id={project.id} key={project.id}>
+              <summary>
+                <ProjectDrawing name={project.id} />
+                <h3>{project.title}</h3>
+                <span className="summary">{project.summary}</span>
+                <span className="plus" aria-hidden="true" />
+              </summary>
+              <div className="notes">
+                {project.notes.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                {"source" in project && (
+                  <a href={project.source} aria-label={"View on GitHub, " + project.title}>
+                    View on GitHub <Arrow />
+                  </a>
+                )}
+              </div>
+            </details>
+          );
+        })}
       </div>
     </section>
   );

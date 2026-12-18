@@ -142,20 +142,22 @@ h3 { color: var(--ink); font-size: 1.085rem; font-weight: 610; letter-spacing: -
 p, .summary { text-wrap: pretty; }
 #projects { padding-bottom: .5rem; }
 .projects { margin-top: .7rem; }
-details + details, article + article, .credentials { border-top: 1px solid var(--faint); }
-summary {
+.projects > * + *, article + article, .credentials { border-top: 1px solid var(--faint); }
+summary, .project-static {
   display: grid;
   grid-template-columns: var(--drawing) minmax(0, 1fr) 2.25rem;
   grid-template-areas: "drawing name expand" "drawing summary expand";
   gap: .33rem var(--gap);
   align-items: center;
+  padding-block: 1.42rem;
+}
+summary {
   list-style: none;
   cursor: pointer;
-  padding-block: 1.42rem;
 }
 summary::-webkit-details-marker { display: none; }
 .drawing { grid-area: drawing; width: 100%; height: auto; }
-summary h3 { grid-area: name; align-self: end; }
+summary h3, .project-static h3 { grid-area: name; align-self: end; }
 .summary { grid-area: summary; align-self: start; max-width: 39rem; }
 .plus {
   grid-area: expand;
@@ -223,13 +225,13 @@ footer a span { margin-left: .25rem; }
   h2 { font-size: 1.82rem; }
   h3 { font-size: 1.04rem; }
   .projects { margin-top: .5rem; }
-  summary {
+  summary, .project-static {
     grid-template-columns: 3.7rem minmax(0, 1fr) 1.8rem;
     grid-template-areas: "drawing name expand" "summary summary summary";
     gap: .4rem .8rem;
     padding-block: 1.05rem 1.25rem;
   }
-  summary h3 { align-self: center; }
+  summary h3, .project-static h3 { align-self: center; }
   .plus { justify-self: center; }
   .notes { margin: -.5rem 0 0; padding-bottom: 1.35rem; }
   .row { display: block; }
@@ -243,7 +245,7 @@ footer a span { margin-left: .25rem; }
   .contact { column-gap: .5rem; }
   .contact a:first-child svg { display: none; }
   .intro { grid-template-columns: minmax(0, 1fr) 19%; }
-  summary { grid-template-columns: 3.15rem minmax(0, 1fr) 1.6rem; gap: .45rem .55rem; }
+  summary, .project-static { grid-template-columns: 3.15rem minmax(0, 1fr) 1.6rem; gap: .45rem .55rem; }
 }
 
 @media (max-width: 21.75rem) {
@@ -260,8 +262,8 @@ footer a span { margin-left: .25rem; }
   :root { color-scheme: light !important; font-size: 12px; }
   .page { width: 100%; }
   .appearance, .sections, .plus, footer a { display: none; }
-  details, article, .credentials { break-inside: avoid; }
+  details, .project-static, article, .credentials { break-inside: avoid; }
   .intro, section { padding: 1.5rem 0; }
-  summary { padding: .5rem 0; }
+  summary, .project-static { padding: .5rem 0; }
   .drawing { max-width: 4.5rem; }
 }
