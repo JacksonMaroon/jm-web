@@ -4,9 +4,9 @@
 
 ## Selected projects
 
-- [Clinical Report Eval](https://jacksonmaroon.com/#clinical-eval) (Kearney client work; no public code): Builds harnesses for AI-drafted clinical documents, working with enterprise clients to map clinical workflows and evaluate outputs. Maps protocol-writing guidance to source documents, tests checks with planted errors, and builds fixes for developer review.
+- [Clinical Report Eval](https://jacksonmaroon.com/#clinical-eval) (Kearney client work; no public code): Builds harnesses for AI-drafted clinical documents, working with enterprise clients to map clinical workflows and evaluate outputs. Maps protocol-writing guidance to source documents, open questions, and expert decisions.
 - [think-cell for Codex](https://github.com/JacksonMaroon/thinkcell-codex) (public): A Codex plugin that lets an AI agent update real think-cell charts in PowerPoint without flattening them into images, keeping existing formatting editable.
-- [Call Agent](https://jacksonmaroon.com/#phone) (personal project; private code): An AI phone agent on LiveKit Agents and Twilio with MCP controls to follow the transcript, send new instructions, or take over and hand back a call. Changing the voice setup cut median time to first spoken reply from 3.3 to 2.3 seconds across three matched synthetic calls.
+- [Call Agent](https://jacksonmaroon.com/#phone) (personal project; private code): An AI phone agent on LiveKit Agents and Twilio with MCP controls to follow the transcript, send new instructions, or take over and hand back a call.
 
 ## Experience
 
