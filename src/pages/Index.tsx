@@ -31,7 +31,7 @@ function Introduction() {
     <div className="intro" id="about">
       <h1>Jackson Maroon</h1>
       <img className="portrait" src="/portrait-headshot-768.webp" srcSet="/portrait-headshot-384.webp 384w, /portrait-headshot-768.webp 768w" sizes="(max-width: 41rem) 22vw, 200px" width="768" height="768" alt="Jackson Maroon" />
-      <p>I work on AI deployment at <strong>Kearney</strong>. Outside work, I poke at new models and track where AI is heading.</p>
+      <p>I work on AI deployment at <strong>Kearney</strong>. Outside work, I build with frontier models and study how they behave.</p>
       <nav className="contact" aria-label="Contact">
         <a href="mailto:hi@jacksonmaroon.com">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

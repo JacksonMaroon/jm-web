@@ -1,6 +1,6 @@
 # Jackson Maroon
 
-> Works on AI deployment at Kearney in New York. Outside work, pokes at new models and tracks where AI is heading.
+> Works on AI deployment at Kearney in New York. Outside work, builds with frontier models and studies how they behave.
 
 ## Selected projects
 
