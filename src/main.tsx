@@ -1,5 +1,10 @@
-import { createRoot } from "react-dom/client";
-import App from "./App.tsx";
-import "./index.css";
+import { createRoot, hydrateRoot } from "react-dom/client";
+import App from "./App";
 
-createRoot(document.getElementById("root")!).render(<App />);
+const root = document.getElementById("root")!;
+if (root.hasChildNodes()) {
+  hydrateRoot(root, <App />);
+} else {
+  // Vite serves an empty HTML shell during development.
+  createRoot(root).render(<App />);
+}

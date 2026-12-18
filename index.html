@@ -1,86 +1,46 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" data-scheme="light" content="#fbfaf7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" data-scheme="dark" content="#191819" media="(prefers-color-scheme: dark)" />
     <script>
-      (function () {
-        try {
-          const storedTheme = localStorage.getItem("theme");
-          const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-
-          if (storedTheme === "dark" || (!storedTheme && prefersDark)) {
-            document.documentElement.classList.add("dark");
-          } else {
-            document.documentElement.classList.remove("dark");
-          }
-        } catch (_error) {
-          if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
-            document.documentElement.classList.add("dark");
-          }
-        }
+      (() => {
+        let theme;
+        try { theme = localStorage.getItem("portfolio-theme"); } catch {}
+        document.documentElement.dataset.theme = theme === "light" || theme === "dark" ? theme : "system";
       })();
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="preload" as="image" href="/professional-headshot.jpg" type="image/jpeg">
-    <link rel="icon" href="/icon.svg" type="image/svg+xml" sizes="any" />
-    <link rel="icon" type="image/png" href="/icon-144.png" sizes="144x144" />
-    <link rel="icon" type="image/png" href="/icon-96.png" sizes="96x96" />
-    <link rel="icon" type="image/png" href="/icon-48.png" sizes="48x48" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link rel="canonical" href="https://jacksonmaroon.com/" />
-    <link rel="image_src" href="https://jacksonmaroon.com/share-jm.png" />
-    <link rel="alternate" hreflang="en" href="https://jacksonmaroon.com/" />
-    <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
-    <link rel="alternate" type="text/plain" title="Jackson Maroon: information for AI assistants" href="/llms.txt" />
-    <link rel="alternate" type="text/markdown" title="Jackson Maroon profile" href="/agent-profile.md" />
     <title>Jackson Maroon</title>
-    <meta
-      name="description"
-      content="Jackson Maroon is a New York-based Kearney business analyst and independent AI builder with a background in business and data science."
-    />
-    <meta name="author" content="Jackson (Jack) Maroon" />
-    <meta
-      name="keywords"
-      content="business analyst, Kearney, operations, analytics, supply chain, procurement, building with AI, data science, AI product development, LLMs, workflow automation, Jackson Maroon, Jack Maroon"
-    />
-    <meta name="application-name" content="Jackson Maroon" />
+    <link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="canonical" href="https://jacksonmaroon.com/" />
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
+    <link rel="alternate" type="text/plain" title="Jackson Maroon summary" href="/llms.txt" />
+    <link rel="alternate" type="text/markdown" title="Jackson Maroon profile" href="/agent-profile.md" />
+    <meta name="author" content="Jackson Maroon" />
+    <meta name="description" content="Jackson Maroon works on AI deployment at Kearney in New York. Outside work, he pokes at new models and tracks where AI is heading." />
     <meta name="robots" content="index, follow, max-image-preview:large" />
-    <meta name="image" content="https://jacksonmaroon.com/share-jm.png" />
-    <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-    <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#020817" media="(prefers-color-scheme: dark)" />
-
     <meta property="og:title" content="Jackson Maroon" />
-    <meta
-      property="og:description"
-      content="Jackson Maroon is a New York-based Kearney business analyst and independent AI builder with a background in business and data science."
-    />
+    <meta property="og:description" content="AI deployment at Kearney in New York. Projects: harnesses and evals for AI-drafted clinical documents, a think-cell plugin for Codex, and a phone agent you can steer mid-call." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://jacksonmaroon.com/" />
     <meta property="og:site_name" content="Jackson Maroon" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:image" content="https://jacksonmaroon.com/share-jm.png" />
-    <meta property="og:image:secure_url" content="https://jacksonmaroon.com/share-jm.png" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="JM monogram for Jackson Maroon" />
-    <meta property="og:see_also" content="https://linkedin.com/in/jacksonmaroon" />
-    <meta property="og:see_also" content="https://github.com/JacksonMaroon" />
-
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Jackson Maroon" />
-    <meta
-      name="twitter:description"
-      content="Jackson Maroon is a New York-based Kearney business analyst and independent AI builder with a background in business and data science."
-    />
+    <meta name="twitter:description" content="AI deployment at Kearney in New York. Projects: harnesses and evals for AI-drafted clinical documents, a think-cell plugin for Codex, and a phone agent you can steer mid-call." />
     <meta name="twitter:image" content="https://jacksonmaroon.com/share-jm.png" />
     <meta name="twitter:image:alt" content="JM monogram for Jackson Maroon" />
-
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -90,177 +50,92 @@
       "@id": "https://jacksonmaroon.com/#website",
       "url": "https://jacksonmaroon.com/",
       "name": "Jackson Maroon",
-      "alternateName": "Jackson Maroon",
-      "description": "Jackson Maroon is a New York-based Kearney business analyst and independent AI builder with a background in business and data science.",
-      "inLanguage": "en-US",
-      "publisher": {
-        "@id": "https://jacksonmaroon.com/#person"
-      },
-      "image": {
-        "@type": "ImageObject",
-        "@id": "https://jacksonmaroon.com/#logo",
-        "url": "https://jacksonmaroon.com/icon-144.png",
-        "contentUrl": "https://jacksonmaroon.com/icon-144.png",
-        "width": 144,
-        "height": 144,
-        "caption": "Jackson Maroon"
-      }
+      "publisher": { "@id": "https://jacksonmaroon.com/#person" }
     },
     {
       "@type": "ProfilePage",
       "@id": "https://jacksonmaroon.com/#webpage",
       "url": "https://jacksonmaroon.com/",
       "name": "Jackson Maroon",
-      "isPartOf": {
-        "@id": "https://jacksonmaroon.com/#website"
-      },
-      "about": {
-        "@id": "https://jacksonmaroon.com/#person"
-      },
-      "primaryImageOfPage": {
-        "@id": "https://jacksonmaroon.com/#portrait"
-      },
-      "image": {
-        "@id": "https://jacksonmaroon.com/#portrait"
-      },
-      "description": "Jackson Maroon is a New York-based Kearney business analyst and independent AI builder with a background in business and data science.",
+      "dateModified": "2026-12-18",
       "inLanguage": "en-US",
-      "dateModified": "2026-10-28",
-      "mainEntity": {
-        "@id": "https://jacksonmaroon.com/#person"
-      }
+      "isPartOf": { "@id": "https://jacksonmaroon.com/#website" },
+      "mainEntity": { "@id": "https://jacksonmaroon.com/#person" },
+      "mentions": { "@id": "https://jacksonmaroon.com/#projects" }
     },
     {
       "@type": "Person",
       "@id": "https://jacksonmaroon.com/#person",
       "name": "Jackson Maroon",
-      "alternateName": [
-        "Jack Maroon"
-      ],
       "url": "https://jacksonmaroon.com/",
-      "image": {
-        "@id": "https://jacksonmaroon.com/#portrait"
-      },
-      "jobTitle": "Business Analyst at Kearney",
-      "hasOccupation": {
-        "@type": "Occupation",
-        "name": "Management Analyst",
-        "occupationalCategory": "13-1111"
-      },
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "New York",
-        "addressRegion": "NY",
-        "addressCountry": "US"
-      },
-      "alumniOf": {
-        "@id": "https://www.wlu.edu/#organization"
-      },
-      "worksFor": {
-        "@id": "https://www.kearney.com/#organization"
-      },
-      "knowsAbout": [
-        "Operations",
-        "Supply Chain",
-        "Procurement Analytics",
-        "Integrated Business Planning",
-        "Data Analysis",
-        "Product Management",
-        "User Research",
-        "Generative AI",
-        "Workflow Automation",
-        "Python",
-        "SQL",
-        "Excel",
-        "Tableau"
-      ],
-      "knowsLanguage": [
-        "English"
-      ],
-      "award": [
-        "National Merit Scholar"
-      ],
+      "email": "mailto:hi@jacksonmaroon.com",
+      "image": "https://jacksonmaroon.com/portrait-headshot-768.jpg",
+      "jobTitle": "Business Analyst",
+      "worksFor": { "@type": "Organization", "name": "Kearney" },
+      "address": { "@type": "PostalAddress", "addressLocality": "New York", "addressRegion": "NY", "addressCountry": "US" },
+      "description": "Works on AI deployment at Kearney in New York. Outside work, pokes at new models and tracks where AI is heading.",
+      "alumniOf": { "@type": "CollegeOrUniversity", "name": "Washington and Lee University" },
       "sameAs": [
-        "https://linkedin.com/in/jacksonmaroon",
+        "https://www.linkedin.com/in/jacksonmaroon",
         "https://github.com/JacksonMaroon"
       ],
-      "mainEntityOfPage": {
-        "@id": "https://jacksonmaroon.com/#webpage"
-      },
-      "description": "Jackson Maroon is a New York-based Kearney business analyst and independent AI builder with a background in business and data science.",
       "hasCredential": [
         {
           "@type": "EducationalOccupationalCredential",
-          "name": "Claude Certified Architect – Foundations",
-          "url": "https://www.credly.com/badges/d34bae5a-f575-4db4-bb23-399ccc15be5c/public_url",
-          "recognizedBy": {
-            "@type": "Organization",
-            "name": "Anthropic"
-          }
+          "name": "Claude Certified Architect (Foundations)",
+          "recognizedBy": { "@type": "Organization", "name": "Anthropic" },
+          "url": "https://www.credly.com/badges/d34bae5a-f575-4db4-bb23-399ccc15be5c/public_url"
         },
         {
           "@type": "EducationalOccupationalCredential",
           "name": "AGI Strategy",
-          "url": "https://bluedot.org/certification?id=reci5N4KkVwv937S4",
-          "recognizedBy": {
-            "@type": "Organization",
-            "name": "BlueDot Impact"
-          }
+          "recognizedBy": { "@type": "Organization", "name": "BlueDot Impact" },
+          "url": "https://bluedot.org/certification?id=reci5N4KkVwv937S4"
         }
       ]
     },
     {
-      "@type": "ImageObject",
-      "@id": "https://jacksonmaroon.com/#portrait",
-      "url": "https://jacksonmaroon.com/professional-headshot.jpg",
-      "contentUrl": "https://jacksonmaroon.com/professional-headshot.jpg",
-      "thumbnailUrl": "https://jacksonmaroon.com/professional-headshot.jpg",
-      "width": 1024,
-      "height": 680,
-      "representativeOfPage": true,
-      "caption": "Portrait of Jackson Maroon"
-    },
-    {
       "@type": "ItemList",
       "@id": "https://jacksonmaroon.com/#projects",
-      "name": "Highlighted Projects",
-      "itemListOrder": "http://schema.org/ItemListOrderAscending",
-      "numberOfItems": 1,
+      "name": "Selected projects",
+      "numberOfItems": 3,
       "itemListElement": [
         {
           "@type": "ListItem",
           "position": 1,
           "item": {
             "@type": "CreativeWork",
-            "name": "think-cell Autopilot",
-            "alternateName": "Think-cell for Codex",
+            "name": "Clinical Report Eval",
+            "url": "https://jacksonmaroon.com/#clinical-eval",
+            "description": "Kearney client work building harnesses and evals for AI-drafted clinical documents with enterprise clients."
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "CreativeWork",
+            "name": "think-cell for Codex",
             "url": "https://github.com/JacksonMaroon/thinkcell-codex",
-            "description": "An independent Codex plugin for creating and updating editable think-cell charts in PowerPoint using existing chart designs and data.",
-            "inLanguage": "en",
-            "author": {
-              "@id": "https://jacksonmaroon.com/#person"
-            }
+            "description": "A Codex plugin that updates editable think-cell charts in PowerPoint while preserving existing chart formatting."
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "CreativeWork",
+            "name": "Call Agent",
+            "url": "https://jacksonmaroon.com/#phone",
+            "description": "A personal AI phone agent on LiveKit and Twilio with MCP controls to follow, steer, or take over a call mid-conversation."
           }
         }
       ]
-    },
-    {
-      "@type": "Organization",
-      "@id": "https://www.kearney.com/#organization",
-      "name": "Kearney",
-      "url": "https://www.kearney.com"
-    },
-    {
-      "@type": "CollegeOrUniversity",
-      "@id": "https://www.wlu.edu/#organization",
-      "name": "Washington and Lee University",
-      "url": "https://www.wlu.edu/"
     }
   ]
 }
     </script>
   </head>
-
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
